@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cies(シエス) | 函館・本町 昼はカフェ、夜はバー</title>
+<meta name="description" content="北海道函館市本町のcafe&bar「cies」。昼はランチのカフェタイム、夜はフリードリンクのバータイム。時々ライブ演奏も。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --day-bg-top:#f6efe0;
+    --day-bg:#f2e9d7;
+    --day-ink:#2c2417;
+    --day-ink-soft:#5c4f3a;
+    --day-accent:#a8752e;
+    --day-card:rgba(255,252,244,0.72);
+    --day-card-border:rgba(44,36,23,0.12);
+
+    --dusk-bg:#8a7466;
+
+    --night-bg:#14141d;
+    --night-bg-2:#0d0e16;
+    --night-ink:#ece7d8;
+    --night-ink-soft:#b9b3a4;
+    --night-accent:#e0b46c;
+    --night-accent-2:#4fa3e0;
+    --night-card:rgba(255,255,255,0.06);
+    --night-card-border:rgba(255,255,255,0.14);
+
+    --serif:'Shippori Mincho', serif;
+    --sans:'Zen Kaku Gothic New', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--sans);
+    color:var(--day-ink);
+    background:
+      linear-gradient(
+        180deg,
+        var(--day-bg-top) 0%,
+        var(--day-bg) 10%,
+        var(--day-bg) 38%,
+        var(--dusk-bg) 50%,
+        var(--night-bg) 62%,
+        var(--night-bg) 84%,
+        var(--night-bg-2) 100%
+      );
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* faint stars, only visible where background is dark (bottom portion) */
+  body::before{
+    content:"";
+    position:absolute;
+    top:55%;
+    left:0;
+    width:100%;
+    height:45%;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 10%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.5px 1.5px at 22% 32%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 40% 6%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 58% 45%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 76% 18%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 90% 60%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 12% 70%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1.5px 1.5px at 66% 78%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 85% 88%, rgba(255,255,255,.45), transparent);
+    background-repeat:no-repeat;
+    opacity:.9;
+    z-index:0;
+  }
+
+  img{max-width:100%; display:block;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    backdrop-filter:blur(6px);
+    background:rgba(20,17,10,0.18);
+    transition:background .3s ease;
+  }
+  .nav .logo{
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:1.3rem;
+    letter-spacing:.12em;
+    color:#fdf8ec;
+  }
+  .nav ul{
+    list-style:none;
+    display:flex;
+    gap:26px;
+  }
+  .nav a{
+    font-size:.82rem;
+    letter-spacing:.06em;
+    color:#f2ead8;
+    opacity:.9;
+  }
+  .nav a:hover{opacity:1; border-bottom:1px solid var(--night-accent);}
+  @media (max-width:640px){
+    .nav ul{gap:14px;}
+    .nav a{font-size:.72rem;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(10,8,4,0.15) 0%, rgba(10,8,4,0.55) 78%, rgba(6,5,3,0.82) 100%),
+      url('hero-friends.jpg') center 30%/cover no-repeat;
+  }
+  .hero-inner{
+    width:100%;
+    padding:0 24px 64px;
+    color:#fdf8ec;
+    text-align:center;
+  }
+  .hero-eyebrow{
+    font-size:.78rem;
+    letter-spacing:.35em;
+    opacity:.8;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:clamp(3.2rem, 12vw, 6.4rem);
+    letter-spacing:.06em;
+    line-height:1;
+  }
+  .hero-tagline{
+    margin-top:22px;
+    font-size:clamp(.95rem, 2.4vw, 1.15rem);
+    font-weight:500;
+    letter-spacing:.04em;
+    opacity:.95;
+  }
+  .hero-sub{
+    margin-top:10px;
+    font-size:.82rem;
+    letter-spacing:.06em;
+    opacity:.75;
+  }
+  .scroll-cue{
+    margin:40px auto 0;
+    width:1px;
+    height:46px;
+    background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0));
+    animation:cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue{
+    0%,100%{transform:translateY(0); opacity:.5;}
+    50%{transform:translateY(10px); opacity:1;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{
+    position:relative;
+    padding:110px 0 90px;
+  }
+  .eyebrow{
+    font-size:.76rem;
+    letter-spacing:.35em;
+    font-weight:500;
+  }
+  .zone-day .eyebrow{color:var(--day-accent);}
+  .zone-night .eyebrow{color:var(--night-accent);}
+
+  h2.title{
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:clamp(2rem, 5vw, 3rem);
+    margin-top:10px;
+    letter-spacing:.03em;
+  }
+  .zone-day h2.title{color:var(--day-ink);}
+  .zone-night h2.title{color:var(--night-ink);}
+
+  .lead{
+    margin-top:22px;
+    max-width:640px;
+    font-size:1rem;
+    line-height:2;
+  }
+  .zone-day .lead{color:var(--day-ink-soft);}
+  .zone-night .lead{color:var(--night-ink-soft);}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:130px 0 70px;
+    text-align:center;
+  }
+  .about .lead{
+    margin:26px auto 0;
+    max-width:560px;
+    font-size:1.05rem;
+    line-height:2.1;
+    color:var(--day-ink-soft);
+  }
+  .divider{
+    margin:40px auto 0;
+    width:120px;
+    height:28px;
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    border-radius:6px;
+    padding:32px 30px;
+    backdrop-filter:blur(6px);
+  }
+  .zone-day .card{
+    background:var(--day-card);
+    border:1px solid var(--day-card-border);
+    box-shadow:0 18px 40px rgba(60,45,20,0.08);
+  }
+  .zone-night .card{
+    background:var(--night-card);
+    border:1px solid var(--night-card-border);
+  }
+  .card h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.35rem;
+    margin-bottom:6px;
+  }
+  .zone-day .card h3{color:var(--day-ink);}
+  .zone-night .card h3{color:var(--night-ink);}
+
+  .price-tag{
+    display:inline-block;
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:1.6rem;
+    margin:6px 0 18px;
+  }
+  .zone-day .price-tag{color:var(--day-accent);}
+  .zone-night .price-tag{color:var(--night-accent);}
+
+  .card ul{list-style:none;}
+  .card ul li{
+    position:relative;
+    padding-left:18px;
+    line-height:1.9;
+    font-size:.94rem;
+  }
+  .zone-day .card ul li{color:var(--day-ink-soft);}
+  .zone-night .card ul li{color:var(--night-ink-soft);}
+  .card ul li::before{
+    content:"—";
+    position:absolute; left:0;
+    opacity:.55;
+  }
+  .card .note{
+    margin-top:16px;
+    font-size:.8rem;
+    opacity:.75;
+    line-height:1.8;
+  }
+
+  /* ---------- CAFE / BAR two-col ---------- */
+  .split{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:44px;
+    align-items:start;
+  }
+  .split figure{border-radius:6px; overflow:hidden;}
+  .split figure img{width:100%; height:100%; object-fit:cover;}
+  @media (max-width:820px){
+    .split{grid-template-columns:1fr;}
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  .gallery figure{
+    position:relative;
+    border-radius:5px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+  }
+  .gallery figure img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery figure:hover img{transform:scale(1.05);}
+  .gallery figcaption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:10px 12px;
+    font-size:.72rem;
+    letter-spacing:.03em;
+    background:linear-gradient(0deg, rgba(0,0,0,.6), transparent);
+    color:#fff;
+  }
+  .gallery .wide{grid-column:span 2;}
+  @media (max-width:720px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .gallery .wide{grid-column:span 2;}
+  }
+  @media (max-width:480px){
+    .gallery{grid-template-columns:1fr;}
+    .gallery .wide{grid-column:span 1;}
+  }
+
+  /* ---------- BOTTLE KEEP BAND ---------- */
+  .bottle-band{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .bottle-band figure{height:100%; min-height:260px;}
+  .bottle-band figure img{width:100%; height:100%; object-fit:cover;}
+  .bottle-band .txt{
+    background:var(--night-card);
+    border:1px solid var(--night-card-border);
+    padding:40px 36px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .bottle-band .txt h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--night-ink);
+    margin-bottom:14px;
+  }
+  .bottle-band .txt p{
+    color:var(--night-ink-soft);
+    line-height:2;
+    font-size:.92rem;
+  }
+  @media (max-width:820px){
+    .bottle-band{grid-template-columns:1fr;}
+  }
+
+  /* ---------- ACCESS ---------- */
+  .access-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:40px;
+    align-items:stretch;
+  }
+  .access-info dl{display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin-top:8px;}
+  .access-info dt{
+    font-size:.74rem;
+    letter-spacing:.08em;
+    color:var(--night-accent);
+    padding-top:2px;
+  }
+  .access-info dd{color:var(--night-ink); font-size:.98rem; line-height:1.7;}
+  .map-box{border-radius:6px; overflow:hidden; min-height:280px; border:1px solid var(--night-card-border);}
+  .map-box iframe{width:100%; height:100%; min-height:280px; border:0; filter:grayscale(.15) contrast(1.02);}
+  @media (max-width:820px){
+    .access-grid{grid-template-columns:1fr;}
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:26px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-size:.85rem;
+    letter-spacing:.06em;
+    border:1px solid var(--night-accent);
+    color:var(--night-ink);
+    transition:background .25s ease, color .25s ease;
+  }
+  .btn:hover{background:var(--night-accent); color:#14141d;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:60px 0 40px;
+    text-align:center;
+  }
+  footer .logo{
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:1.6rem;
+    letter-spacing:.1em;
+    color:var(--night-ink);
+  }
+  footer p{
+    margin-top:14px;
+    font-size:.78rem;
+    color:var(--night-ink-soft);
+    letter-spacing:.03em;
+  }
+  footer a.insta{
+    display:inline-block;
+    margin-top:18px;
+    font-size:.82rem;
+    color:var(--night-accent-2);
+    border-bottom:1px solid transparent;
+  }
+  footer a.insta:hover{border-color:var(--night-accent-2);}
+
+  /* generic responsive tables/lists inside menu card columns */
+  .menu-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 30px;
+  }
+  @media (max-width:520px){
+    .menu-cols{grid-template-columns:1fr;}
+  }
+  /* ---------- FOOD GALLERY: uniform layout ---------- */
+  .food-gallery{
+    grid-template-columns:repeat(6, 1fr);
+    gap:16px;
+  }
+
+  .food-gallery figure,
+  .food-gallery .wide{
+    grid-column:span 2;
+    aspect-ratio:4/3;
+  }
+
+  .food-gallery figure:nth-child(4){grid-column:2 / span 2;}
+  .food-gallery figure:nth-child(5){grid-column:4 / span 2;}
+
+  .food-gallery figure img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+
+  @media (max-width:720px){
+    .food-gallery{grid-template-columns:repeat(2, 1fr);}
+    .food-gallery figure,
+    .food-gallery .wide,
+    .food-gallery figure:nth-child(4),
+    .food-gallery figure:nth-child(5){
+      grid-column:auto;
+      aspect-ratio:4/3;
+    }
+  }
+
+  @media (max-width:480px){
+    .food-gallery{grid-template-columns:1fr;}
+  }
+
+  .live-gallery{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:16px;
+}
+
+.live-gallery figure{
+    position:relative;
+    border-radius:8px;
+    overflow:hidden;
+    aspect-ratio:16/9;
+}
+
+.live-gallery img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+}
+
+@media (max-width:720px){
+    .live-gallery{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="logo">cies</div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#cafe">Cafe</a></li>
+      <li><a href="#bar">Bar</a></li>
+      <li><a href="#live">Live</a></li>
+      <li><a href="#access">Access</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">HAKODATE HONCHO</div>
+    <h1>cies</h1>
+    <p class="hero-tagline">昼はカフェ、夜はバー。</p>
+    <p class="hero-sub">ひとつの店に、ふたつの時間。</p>
+    <div class="scroll-cue"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about wrap zone-day" id="about">
+  <div class="eyebrow">ABOUT</div>
+  <h2 class="title">陽が沈むまで、そのあとも</h2>
+  <p class="lead">
+    函館・本町の小さな一軒。<br>
+    朝はコーヒーの香りとサンドイッチ、夜はグラスを傾ける灯り。<br>
+    ランチセットで一息も。夜のバータイムも。<br>
+    時々、ここでは誰かが歌っています。
+  </p>
+</section>
+
+<!-- ================= CAFE ================= -->
+<section class="block wrap zone-day" id="cafe">
+  <div class="eyebrow">DAY / CAFÉ</div>
+  <h2 class="title">陽だまりのカフェタイム</h2>
+  <p class="lead">
+    エビとアボカドのベーグルサンド、キーマカレー、ホットサンド。
+    サラダとドリンクが付いて、おかわりかミニアイスまで。
+    昼はゆっくり過ごせる、明るいカフェの時間です。
+  </p>
+
+  <div class="split">
+    <figure>
+      <img src="cafe-menu-board.jpg" alt="cies cafe ランチメニュー黒板">
+    </figure>
+    <div class="card">
+      <h3>ランチセット</h3>
+      <div class="price-tag">¥1,000</div>
+      <ul>
+        <li>ホットサンド または キーマカレー(ライス or パン)</li>
+        <li>サラダ</li>
+        <li>ドリンク</li>
+        <li>ドリンク1杯おかわり または ミニアイス</li>
+      </ul>
+      <p class="note">drink menu ── コーラ・コーヒー・オレンジジュース・ウーロン茶・緑茶・とうもろこし茶</p>
+    </div>
+  </div>
+
+  <div class="gallery food-gallery">
+    <figure class="wide">
+      <img src="food-shrimp-sando.jpg" alt="エビとアボカドのベーグルサンド">
+      <figcaption>エビとアボカドのベーグルサンド</figcaption>
+    </figure>
+    <figure>
+      <img src="food-keema.jpg" alt="キーマカレー">
+      <figcaption>キーマカレー</figcaption>
+    </figure>
+    <figure>
+      <img src="food-mentaiko-pasta.jpg" alt="たらこパスタ">
+      <figcaption>明太子スパゲティ</figcaption>
+    </figure>
+    <figure>
+      <img src="food-sando-plate.jpg" alt="サンドイッチプレート">
+      <figcaption>ベーグルサンド + コーヒー</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="food-hotsando-set.jpg" alt="ホットサンドセット">
+      <figcaption>ホットサンドセット</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= BAR ================= -->
+<section class="block wrap zone-night" id="bar">
+  <div class="eyebrow">NIGHT / BAR</div>
+  <h2 class="title">灯りともるバータイム</h2>
+  <p class="lead">
+    フリードリンク90分制。焼酎もウイスキーもワインも。
+    お気に入りの一本をボトルキープして、常連さんの仲間入りも。
+  </p>
+
+  <div class="split">
+    <figure>
+      <img src="bar-menu-board.jpg" alt="cies bar フリードリンクメニュー黒板">
+    </figure>
+    <div class="card">
+      <h3>フリードリンク</h3>
+      <div class="price-tag">¥3,500<span style="font-size:.9rem; font-weight:500;"> / 90分</span></div>
+      <div class="menu-cols">
+        <ul>
+          <li>瓶ビール</li>
+          <li>焼酎(金宮 / 黒霧島)</li>
+          <li>ウイスキー(ロック・ハイボール)</li>
+          <li>カシス各種</li>
+        </ul>
+        <ul>
+          <li>ワイン(赤 / 白)</li>
+          <li>サワー(レモン・グレープフルーツ)</li>
+          <li>梅酒</li>
+          <li>ソフトドリンク各種</li>
+        </ul>
+      </div>
+      <p class="note">※ set + ボトルでも飲めます</p>
+    </div>
+  </div>
+
+  <div class="bottle-band">
+    <figure><img src="bar-bottlekeep.jpg" alt="ボトルキープ棚"></figure>
+    <div class="txt">
+      <h3>ボトルキープ</h3>
+      <p>
+        ボトルキープもお気軽に。<br>
+        顔馴染みの方も、はじめましての方も。<br>
+        いつでもあなたをお待ちしています。
+      </p>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <figure>
+      <img src="bar-whisky.jpg" alt="ウイスキーボトル">
+      <figcaption>Whisky</figcaption>
+    </figure>
+    <figure>
+      <img src="bar-champagne.jpg" alt="シャンパンとサワーの素">
+      <figcaption>Champagne &amp; Sour</figcaption>
+    </figure>
+    <figure>
+      <img src="bar-counter.jpg" alt="バーカウンター">
+      <figcaption>Counter</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= LIVE ================= -->
+<section class="block wrap zone-night" id="live">
+  <div class="eyebrow">EVENT / LIVE</div>
+  <h2 class="title">音が鳴る夜も</h2>
+  <p class="lead">
+    ドラムセットとスピーカーを備えて、ここは時々ステージに。
+    弾き語りから編成バンドまで、灯りの色が変わる夜。
+    開催情報はInstagramで随時お知らせしています。
+  </p>
+
+  <div class="live-gallery">
+    <figure class="wide">
+      <img src="live-band.jpg" alt="ライブ演奏の様子">
+      <figcaption>Live Session</figcaption>
+    </figure>
+    <figure>
+      <img src="live-acoustic.jpg" alt="アコースティックデュオ">
+      <figcaption>Acoustic Duo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ACCESS ================= -->
+<section class="block wrap zone-night" id="access">
+  <div class="eyebrow">ACCESS</div>
+  <h2 class="title">お店について</h2>
+
+  <div class="access-grid">
+    <div class="access-info">
+      <dl>
+        <dt>ADDRESS</dt>
+        <dd>北海道函館市本町2-9</dd>
+        <dt>HOURS</dt>
+        <dd>営業時間・定休日は Instagram にてお知らせしています</dd>
+        <dt>SNS</dt>
+        <dd>Instagram @cies_cafebar</dd>
+      </dl>
+      <a class="btn" href="https://www.instagram.com/cies_cafebar/" target="_blank" rel="noopener">Instagramを見る →</a>
+    </div>
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps?q=%E5%8C%97%E6%B5%B7%E9%81%93%E5%87%BD%E9%A4%A8%E5%B8%82%E6%9C%AC%E7%94%BA2-9&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="cies 地図"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="zone-night wrap">
+  <div class="logo">cies</div>
+  <p>北海道函館市本町2-9 ── 昼はカフェ、夜はバー。</p>
+  <a class="insta" href="https://www.instagram.com/cies_cafebar/" target="_blank" rel="noopener">@cies_cafebar</a>
+</footer>
+
+</body>
+</html>
