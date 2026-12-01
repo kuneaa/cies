@@ -17,5 +17,7 @@ doc('notice','お知らせ',[title(),field('date','掲載日','date'),desc()]),
 doc('storeInfo','店舗情報',[title(),field('hours','営業時間','text'),field('holidays','定休日','string')])
 ];
 const config=defineConfig({name:'cies',title:'cies 店舗管理',projectId:'r16a10ne',dataset:'production',basePath:'/admin',plugins:[structureTool()],schema:{types}});
-createRoot(document.getElementById('root')).render(React.createElement(Studio,{config}));
+const root=createRoot(document.getElementById('root'));
+root.render(React.createElement(Studio,{config}));
+import('https://esm.sh/@sanity/locale-ja-jp@1.1.40?deps=sanity@3.99.0,react@18.3.1,react-dom@18.3.1,styled-components@6.1.19').then(({jaJPLocale})=>{root.render(React.createElement(Studio,{config:defineConfig({...config,plugins:[structureTool(),jaJPLocale()]})}));}).catch(e=>console.warn('Japanese locale unavailable',e));
 </script></body></html>
