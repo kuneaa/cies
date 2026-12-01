@@ -101,7 +101,7 @@
     justify-content:space-between;
     padding:18px 24px;
     backdrop-filter:blur(6px);
-    background:rgba(20,17,10,0.18);
+    background:rgba(20,17,16,.88);
     transition:background .3s ease;
   }
   .nav .logo{
@@ -508,6 +508,45 @@
 @media (max-width:720px){
     .live-gallery{grid-template-columns:1fr;}
 }
+
+/* Readability: anchor the day-to-night transition to actual sections,
+   rather than document height (which changes with CMS content and screen size). */
+:root{
+  --day-ink-soft:#493b2a;
+  --day-accent:#80531d;
+  --night-ink:#f7f2e7;
+  --night-ink-soft:#e2ded3;
+  --night-accent:#f0c783;
+  --night-accent-2:#8bcaff;
+}
+body{background:var(--night-bg-2);}
+body::before{display:none;}
+.zone-day{color:var(--day-ink);}
+.zone-night{color:var(--night-ink);}
+#about,#cafe,#bar,#live,#access,footer{isolation:isolate;}
+#about::before,#cafe::before,#bar::before,#live::before,#access::before,footer::before{
+  content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;
+}
+#about::before{background:linear-gradient(180deg,var(--day-bg-top),var(--day-bg));}
+#cafe::before{background:var(--day-bg);}
+#bar::before{background:linear-gradient(180deg,#383039 0%,var(--night-bg) 260px);}
+#live::before{background:var(--night-bg);}
+#access::before{background:linear-gradient(180deg,var(--night-bg),var(--night-bg-2));}
+footer::before{background:var(--night-bg-2);}
+.nav{background:rgba(20,17,16,.88);}
+.nav a,.hero-eyebrow,.hero-sub{opacity:1;}
+.hero-inner{text-shadow:0 2px 8px rgba(0,0,0,.85);}
+.zone-day .card .note{color:var(--day-ink-soft);opacity:1;}
+.zone-night .card .note{color:var(--night-ink-soft);opacity:1;}
+.zone-night .card{background:#292731;}
+.bottle-band .txt{background:#292731;}
+.gallery figcaption,.live-gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:10px 12px;
+  font-size:.8rem;color:#fff;background:rgba(0,0,0,.78);
+}
+footer a.insta{text-decoration:underline;text-underline-offset:3px;}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+
 </style>
 </head>
 <body>
