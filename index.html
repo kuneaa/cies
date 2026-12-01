@@ -509,44 +509,15 @@
     .live-gallery{grid-template-columns:1fr;}
 }
 
-/* Readability: anchor the day-to-night transition to actual sections,
-   rather than document height (which changes with CMS content and screen size). */
-:root{
-  --day-ink-soft:#493b2a;
-  --day-accent:#80531d;
-  --night-ink:#f7f2e7;
-  --night-ink-soft:#e2ded3;
-  --night-accent:#f0c783;
-  --night-accent-2:#8bcaff;
-}
-body{background:var(--night-bg-2);}
-body::before{display:none;}
-.zone-day{color:var(--day-ink);}
-.zone-night{color:var(--night-ink);}
-#about,#cafe,#bar,#live,#access,footer{isolation:isolate;}
-#about::before,#cafe::before,#bar::before,#live::before,#access::before,footer::before{
-  content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;
-}
-#about::before{background:linear-gradient(180deg,var(--day-bg-top),var(--day-bg));}
-#cafe::before{background:var(--day-bg);}
-#bar::before{background:linear-gradient(180deg,#383039 0%,var(--night-bg) 260px);}
-#live::before{background:var(--night-bg);}
-#access::before{background:linear-gradient(180deg,var(--night-bg),var(--night-bg-2));}
-footer::before{background:var(--night-bg-2);}
+
+/* Preserve the original continuous background; adapt text to local contrast. */
 .nav{background:rgba(20,17,16,.88);}
 .nav a,.hero-eyebrow,.hero-sub{opacity:1;}
 .hero-inner{text-shadow:0 2px 8px rgba(0,0,0,.85);}
-.zone-day .card .note{color:var(--day-ink-soft);opacity:1;}
-.zone-night .card .note{color:var(--night-ink-soft);opacity:1;}
-.zone-night .card{background:#292731;}
-.bottle-band .txt{background:#292731;}
-.gallery figcaption,.live-gallery figcaption{
-  position:absolute;left:0;right:0;bottom:0;padding:10px 12px;
-  font-size:.8rem;color:#fff;background:rgba(0,0,0,.78);
-}
+.card .note{opacity:1;}
+.gallery figcaption,.live-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:.8rem;color:#fff;background:rgba(0,0,0,.78);}
 footer a.insta{text-decoration:underline;text-underline-offset:3px;}
 a:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
-
 </style>
 </head>
 <body>
@@ -756,5 +727,29 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
 </footer>
 
 <script src="cms.js" defer></script>
+<script>
+(()=>{
+const stops=[[0,'f6efe0'],[.10,'f2e9d7'],[.38,'f2e9d7'],[.50,'8a7466'],[.62,'14141d'],[.84,'14141d'],[1,'0d0e16']].map(([p,h])=>[p,h.match(/../g).map(x=>parseInt(x,16))]);
+const lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+const bgAt=y=>{const p=Math.max(0,Math.min(1,y/document.body.offsetHeight));let i=1;while(i<stops.length-1&&p>stops[i][0])i++;const [a,c]=stops[i-1],[b,d]=stops[i];return c.map((v,j)=>v+(d[j]-v)*(p-a)/(b-a));};
+const rgb=h=>h.match(/../g).map(x=>parseInt(x,16));
+let pending=false;
+function refresh(){pending=false;const sy=window.scrollY;document.querySelectorAll('.zone-day,.zone-night').forEach(zone=>{
+zone.querySelectorAll('h2,h3,p,li,dt,dd,.eyebrow,.price-tag,.btn,.logo,.insta').forEach(n=>{
+if(n.closest('.gallery,.live-gallery'))return;
+const r=n.getBoundingClientRect();if(!r.height)return;
+const panel=n.closest('.card,.bottle-band .txt');const ys=[r.top+sy,r.top+sy+r.height/2,r.bottom+sy];let backgrounds=ys.map(bgAt);
+if(panel&&getComputedStyle(panel).backgroundColor!=='rgba(0, 0, 0, 0)'){const day=zone.classList.contains('zone-day');backgrounds=backgrounds.map(c=>c.map((v,i)=>day?v*.28+[255,252,244][i]*.72:v*.94+255*.06));}
+const accent=n.matches('.eyebrow,.price-tag,dt,.insta');const palette=accent?['80531d','f0c783','21170e','fff4dc','000000','ffffff']:['2c2417','f7f2e7','000000','ffffff'];
+const score=h=>Math.min(...backgrounds.map(b=>contrast(rgb(h),b)));
+const chosen=palette.find(h=>score(h)>=4.5)||palette.reduce((a,b)=>score(a)>score(b)?a:b);
+n.style.color='#'+chosen;n.style.opacity='1';
+n.style.textShadow=score(chosen)<4.5?(lum(rgb(chosen))>.5?'0 1px 3px #000,0 0 5px #000':'0 1px 3px #fff,0 0 5px #fff'):'none';
+});});}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(refresh);}}
+window.addEventListener('resize',schedule);window.addEventListener('load',schedule);new ResizeObserver(schedule).observe(document.body);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});document.fonts?.ready.then(schedule);schedule();
+})();
+</script>
 </body>
 </html>
