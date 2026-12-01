@@ -16,6 +16,7 @@ doc('event','イベント',[title(),field('date','開催日時','datetime',{vali
 doc('notice','お知らせ',[title(),field('date','掲載日','date'),desc()]),
 doc('storeInfo','店舗情報',[title(),field('hours','営業時間','text'),field('holidays','定休日','string')])
 ];
+types.find(t=>t.name==='menuSettings').initialValue={"title":"基本メニュー","cafeTitle":"ランチセット","cafePrice":"¥1,000","cafeItems":"ホットサンド または キーマカレー(ライス or パン)\nサラダ\nドリンク\nドリンク1杯おかわり または ミニアイス","cafeNote":"drink menu ── コーラ・コーヒー・オレンジジュース・ウーロン茶・緑茶・とうもろこし茶","barTitle":"フリードリンク","barPrice":"¥3,500 / 90分","barItems":"瓶ビール\n焼酎(金宮 / 黒霧島)\nウイスキー(ロック・ハイボール)\nカシス各種\nワイン(赤 / 白)\nサワー(レモン・グレープフルーツ)\n梅酒\nソフトドリンク各種","barNote":"※ set + ボトルでも飲めます"};
 const config=defineConfig({name:'cies',title:'cies 店舗管理',projectId:'r16a10ne',dataset:'production',basePath:'/admin',plugins:[structureTool()],schema:{types}});
 const root=createRoot(document.getElementById('root'));
 root.render(React.createElement(Studio,{config}));
